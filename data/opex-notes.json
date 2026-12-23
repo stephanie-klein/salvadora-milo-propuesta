@@ -1,0 +1,160 @@
+{
+  "northStar": "La prioridad es un hub tranquilo, social y flexible: un lugar para estar, crear y encontrarse sin forzar el ritmo. Si se cubren los costos operativos sosteniendo esa calidad, el proyecto va bien — no hace falta maximizar ingresos a costa de la calma o la identidad.",
+  "explorerIntro": "Los precios arrancan en tarifas publicadas de referentes en Palermo / CABA (research dic 2026). La idea es subir o bajar esos precios y ver cómo se mueve la cobertura. Los volúmenes (días, cubiertos, cupos, horas, noches) son hipótesis de uso, no ventas observadas.",
+  "costCenters": [
+    {
+      "id": "residence",
+      "name": "Residencia privada",
+      "includes": "Suite Milo y gastos de vivir en el edificio",
+      "rule": "No es inventario comercial. Acordar si algún gasto entra en el objetivo de cobertura."
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitalidad + spa superior",
+      "includes": "Habitaciones vendibles, spa japonés, amenities, atención del anfitrión",
+      "rule": "Separado del público de calle. Spa no se vende como day pass."
+    },
+    {
+      "id": "commercial",
+      "name": "Operación comercial",
+      "includes": "Salvia, Ediciones, mesas, Salón, Remanso, Cabina, Surco, Reverso (eventos privados)",
+      "rule": "Asignar costos compartidos con reglas transparentes (m², horas, uso)."
+    }
+  ],
+  "levers": [
+    {
+      "id": "barDays",
+      "kind": "volume",
+      "label": "Días de local abiertos / mes",
+      "unit": "días",
+      "default": 26,
+      "min": 16,
+      "max": 30,
+      "hint": "Volumen (hipótesis de uso)."
+    },
+    {
+      "id": "barTicket",
+      "kind": "price",
+      "label": "Ticket promedio Salvia (ARS)",
+      "unit": "ARS",
+      "default": 17000,
+      "min": 4500,
+      "max": 30000,
+      "hint": "Default = bowl yogur Nalüa ARS 17.000 (F08, dic 2026). Subí/bajá vs. ese referente."
+    },
+    {
+      "id": "barCovers",
+      "kind": "volume",
+      "label": "Cubiertos / día",
+      "unit": "pers.",
+      "default": 40,
+      "min": 10,
+      "max": 120,
+      "hint": "Volumen (hipótesis de uso)."
+    },
+    {
+      "id": "poolSlots",
+      "kind": "volume",
+      "label": "Cupos pile vendidos / mes",
+      "unit": "cupos",
+      "default": 60,
+      "min": 0,
+      "max": 200,
+      "hint": "Volumen (hipótesis; estacional)."
+    },
+    {
+      "id": "poolPrice",
+      "kind": "price",
+      "label": "Precio day pass pile (ARS)",
+      "unit": "ARS",
+      "default": 75000,
+      "min": 30000,
+      "max": 150000,
+      "hint": "Default = Home Hotel pile 3 h efectivo ARS 75.000 (F11, dic 2026). Lista ~85.000."
+    },
+    {
+      "id": "studioHours",
+      "kind": "volume",
+      "label": "Horas estudio vendidas / mes",
+      "unit": "h",
+      "default": 20,
+      "min": 0,
+      "max": 80,
+      "hint": "Volumen (hipótesis de uso)."
+    },
+    {
+      "id": "studioRate",
+      "kind": "price",
+      "label": "Tarifa estudio / h (ARS)",
+      "unit": "ARS",
+      "default": 35000,
+      "min": 20000,
+      "max": 100000,
+      "hint": "Default = DIGITV streaming c/ operador desde ARS 35.000/h (F23). El Ruido ensayo ~30–36k/h implícito."
+    },
+    {
+      "id": "privateEvents",
+      "kind": "volume",
+      "label": "Eventos privados Reverso / mes",
+      "unit": "eventos",
+      "default": 2,
+      "min": 0,
+      "max": 8,
+      "hint": "Volumen (hipótesis; solo eventos privados)."
+    },
+    {
+      "id": "eventFee",
+      "kind": "price",
+      "label": "Ingreso medio por evento privado (ARS)",
+      "unit": "ARS",
+      "default": 400000,
+      "min": 100000,
+      "max": 1500000,
+      "hint": "Default = El Ruido live session AV 4 h ARS 400.000 (F21) como proxy de paquete evento+producción."
+    },
+    {
+      "id": "roomsSold",
+      "kind": "volume",
+      "label": "Noches habitación / mes",
+      "unit": "noches",
+      "default": 40,
+      "min": 0,
+      "max": 150,
+      "hint": "Volumen (hipótesis; Suite Milo fuera del inventario)."
+    },
+    {
+      "id": "adr",
+      "kind": "price",
+      "label": "ADR Estancia (ARS)",
+      "unit": "ARS",
+      "default": 180000,
+      "min": 60000,
+      "max": 400000,
+      "hint": "Sin comp-set boutique homogéneo en Palermo aún. Punto de partida para sensibilidad (no tarifa de un competidor concreto)."
+    },
+    {
+      "id": "fixedOpex",
+      "kind": "cost",
+      "label": "OPEX fijo comercial / mes (ARS)",
+      "unit": "ARS",
+      "default": 3500000,
+      "min": 1000000,
+      "max": 10000000,
+      "hint": "Costo (placeholder). Reemplazar con números reales de operación."
+    }
+  ],
+  "formulas": [
+    "Ingreso bar ≈ días × cubiertos × ticket",
+    "Ingreso pile ≈ cupos × precio",
+    "Ingreso estudio ≈ horas × tarifa",
+    "Ingreso Reverso ≈ eventos × fee",
+    "Ingreso Estancia ≈ noches × ADR",
+    "Cobertura ≈ (suma ingresos) / OPEX fijo × 100% — sin costos variables ni impuestos"
+  ],
+  "warnings": [
+    "Precios por defecto = tarifas publicadas de referentes (Nalüa, Home Hotel, DIGITV, El Ruido, etc., dic 2026). El explorador sirve para ver la rentabilidad si Salvadora cobra más o menos que esos referentes.",
+    "Volúmenes (días, cubiertos, cupos, horas, noches) son hipótesis de uso, no demanda medida.",
+    "ADR de Estancia no tiene aún un comparable boutique homogéneo en Palermo; es solo punto de partida.",
+    "No incluyen costos variables, impuestos, deuda ni residencia. El OPEX fijo es un placeholder."
+  ]
+}

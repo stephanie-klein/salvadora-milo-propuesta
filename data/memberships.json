@@ -1,0 +1,81 @@
+{
+  "note": "Salvia, el patio y los eventos se pueden usar sin ser miembro. Las membresías no son ‘todo incluido’: dan cupos o créditos por mes para no saturar lo que escasea (mesas, pile, masajes).",
+  "exclusions": "Suite Milo, el spa japonés del piso superior y las habitaciones de Estancia no vienen con la membresía. Se reservan aparte, como huésped o paquete, si hay disponibilidad.",
+  "priceDisclaimer": "Precios mensuales exploratorios en ARS (dic 2026), anclados a referentes Palermo (Manawa Flex/Full, day pass pile Home Hotel, ticket café Nalüa). No son tarifas finales de Salvadora.",
+  "rows": [
+    { "id": "price", "label": "Precio / mes (aprox.)", "kind": "price" },
+    { "id": "bar", "label": "Crédito consumo en Salvia", "kind": "quota" },
+    { "id": "work", "label": "Mesas de trabajo (sesiones 2–4 h)", "kind": "quota" },
+    { "id": "pool", "label": "Turnos pile Remanso", "kind": "quota" },
+    { "id": "massage", "label": "Masajes Cabina (huésped / premium)", "kind": "quota" },
+    { "id": "events", "label": "Entradas a eventos culturales", "kind": "quota" },
+    { "id": "priority", "label": "Preventa / prioridad de cupo", "kind": "flag" },
+    { "id": "guests", "label": "Invitaciones transferibles", "kind": "quota" }
+  ],
+  "tiers": [
+    {
+      "id": "habituales",
+      "name": "Habituales",
+      "blurb": "Vecino frecuente: consumo + comunidad cultural.",
+      "priceApprox": "ARS 45.000",
+      "perMonth": {
+        "price": "ARS 45.000",
+        "bar": "ARS 25.000",
+        "work": "—",
+        "pool": "—",
+        "massage": "—",
+        "events": "1 / mes",
+        "priority": "Sí",
+        "guests": "—"
+      }
+    },
+    {
+      "id": "focus",
+      "name": "Focus",
+      "blurb": "Remoto / creador: mesas + misma cocina Salvia.",
+      "priceApprox": "ARS 120.000",
+      "perMonth": {
+        "price": "ARS 120.000",
+        "bar": "ARS 35.000",
+        "work": "8 / mes",
+        "pool": "—",
+        "massage": "—",
+        "events": "2 / mes",
+        "priority": "Sí",
+        "guests": "—"
+      }
+    },
+    {
+      "id": "remanso",
+      "name": "Remanso",
+      "blurb": "Bienestar: pile + masaje + consumo.",
+      "priceApprox": "ARS 180.000",
+      "perMonth": {
+        "price": "ARS 180.000",
+        "bar": "ARS 40.000",
+        "work": "—",
+        "pool": "3 / mes",
+        "massage": "1 / mes",
+        "events": "2 / mes",
+        "priority": "Sí",
+        "guests": "—"
+      }
+    },
+    {
+      "id": "casa",
+      "name": "Casa",
+      "blurb": "Todo el hub en cupos mensuales + invitados.",
+      "priceApprox": "ARS 280.000",
+      "perMonth": {
+        "price": "ARS 280.000",
+        "bar": "ARS 50.000",
+        "work": "8 / mes",
+        "pool": "4 / mes",
+        "massage": "2 / mes",
+        "events": "4 / mes",
+        "priority": "Sí",
+        "guests": "2 / mes"
+      }
+    }
+  ]
+}

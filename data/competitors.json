@@ -1,0 +1,19 @@
+{
+  "finding": "No hay vacío sin competencia (Casa Caravan, Nalüa, Roland). Frente a Cuervo, el diferencial de calle es gastronómico. La apuesta es integración casa + patio + cultura + eventos privados en subsuelo.",
+  "items": [
+    { "name": "Cuervo Café", "address": "El Salvador 4580", "category": "Café / healthy", "offer": "Specialty coffee enfrente", "angle": "Local gastronómico healthy, no pelear solo espresso" },
+    { "name": "NEGRO", "address": "El Salvador 4200", "category": "Café / healthy", "offer": "Café y platos diurnos", "angle": "Menú corto + yogur/matcha + vínculo patio/cultura" },
+    { "name": "Nalüa / Rituals", "address": "Palermo (verificar)", "category": "Café / healthy", "offer": "Wellness, matcha, yogur", "angle": "Frente de calle + jardín, pile y cultura en la misma casa" },
+    { "name": "Roland Coffee", "address": "Malabia 1659", "category": "Listening", "offer": "Café, vinilos, sesiones", "angle": "Gastronomía a la calle + AV/lounge en eventos privados" },
+    { "name": "Roman Kissa Bar", "address": "Gurruchaga 1916", "category": "Listening", "offer": "Listening bar nocturno", "angle": "Reverso solo privado; frente = comida" },
+    { "name": "Victor Audio Bar", "address": "Soler 5130", "category": "Listening", "offer": "Hi-fi, vinilo, coctelería", "angle": "Diferencial diurno gastronómico + bienestar" },
+    { "name": "Casa Caravan", "address": "Uriarte 1642", "category": "Hospitalidad", "offer": "Guesthouse, cowork, pile", "angle": "Hospitalidad premium + local de calle propio" },
+    { "name": "Home Hotel", "address": "Honduras 5860", "category": "Hospitalidad", "offer": "Boutique, spa, pool day", "angle": "Productos 2–3 h + gastronomía a la calle" },
+    { "name": "Legado Mítico", "address": "Gurruchaga 1848", "category": "Hospitalidad", "offer": "Lujo temático", "angle": "Identidad cultural + casa de huéspedes" },
+    { "name": "Manawa Coworking", "address": "Nicaragua 4817", "category": "Cowork", "offer": "Hot desks, pases", "angle": "No es cowork; posible aliado" },
+    { "name": "El Ruido Records", "address": "Av. Córdoba 5200", "category": "Estudio / AV", "offer": "Ensayo, grabación", "angle": "AV + gastronomía + locación juntos" },
+    { "name": "Stream Lab", "address": "Arévalo 1462", "category": "Estudio / AV", "offer": "Streaming multicámara", "angle": "Paquete estudio + evento + catering" },
+    { "name": "Casa Spotify", "address": "Fitz Roy 1460", "category": "Estudio / AV", "offer": "Podcast, escucha, acústicos", "angle": "Modelo de programación; no alquiler convencional" },
+    { "name": "Eterna Cadencia", "address": "Honduras 5582", "category": "Cultura", "offer": "Librería, editorial", "angle": "Alianza editorial, no replicar gran librería" }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "floors": [
+    {
+      "id": "subsuelo",
+      "label": "Subsuelo",
+      "plan": "assets/plantas/01-subsuelo.png",
+      "note": "Reverso + Surco. Solo eventos privados (día lounge / noche club)."
+    },
+    {
+      "id": "pb",
+      "label": "Planta baja",
+      "plan": "assets/plantas/02-planta-baja.png",
+      "note": "Salvia a la calle · Salón y mesas de trabajo hacia el interior."
+    },
+    {
+      "id": "pb-patio",
+      "label": "PB · Patio / Remanso",
+      "plan": "assets/plantas/03-planta-baja-patio.png",
+      "note": "Jardín, pile y quincho — acceso por turno, no pasillo libre desde la calle."
+    },
+    {
+      "id": "piso1",
+      "label": "Primer piso",
+      "plan": "assets/plantas/04-primer-piso.png",
+      "note": "Estancia (habitaciones) + Suite Milo. Sin público de calle."
+    },
+    {
+      "id": "piso2",
+      "label": "Segundo piso",
+      "plan": "assets/plantas/05-segundo-piso.png",
+      "note": "Spa japonés / wellness — solo huéspedes y residencia."
+    },
+    {
+      "id": "terraza",
+      "label": "Terraza",
+      "plan": "assets/plantas/06-terraza.png",
+      "note": "Uso privado — sin render comercial; solo plano."
+    }
+  ],
+  "spaces": [
+    {
+      "id": "BAR",
+      "name": "Salvia",
+      "floor": "pb",
+      "access": "Público",
+      "role": "Local gastronómico a la calle",
+      "blurb": "Local a la calle: yogur griego, matcha, bowls, menú corto saludable y take away. Diferencial vs. specialty coffee enfrente (Cuervo): comida + permanencia diurna, no solo espresso. Ancla consumo para jardín, eventos, catering y desayunos de la Estancia.",
+      "renders": [
+        "assets/renders/salvia-bar-cafe-01.png",
+        "assets/renders/salvia-bar-cafe-02.png",
+        "assets/renders/salvia-bar-cafe-03.png",
+        "assets/renders/fachada-01.png"
+      ],
+      "hotspot": {
+        "floor": "pb",
+        "x": 78,
+        "y": 48
+      },
+      "revenue": [
+        "Consumo",
+        "Take away",
+        "Catering",
+        "Desayunos Estancia"
+      ]
+    },
+    {
+      "id": "SHOP",
+      "name": "Ediciones",
+      "floor": "pb",
+      "access": "Público",
+      "role": "Vitrina curada",
+      "blurb": "Libros, vinilos, arte y merch en consignación. Cartelera visible desde el local; no una librería grande.",
+      "renders": [
+        "assets/renders/salvia-bar-cafe-04.png"
+      ],
+      "hotspot": {
+        "floor": "pb",
+        "x": 72,
+        "y": 35
+      },
+      "revenue": [
+        "Consignación",
+        "Venta directa"
+      ]
+    },
+    {
+      "id": "WORK",
+      "name": "Mesas de trabajo",
+      "floor": "pb",
+      "access": "Sólo con reserva",
+      "role": "Mesas de trabajo (misma cocina Salvia)",
+      "blurb": "Rincones y mesas con Wi‑Fi y enchufes — interiores y también afuera para estar — fuera del frente de café de calle. Misma cocina y menú de Salvia. No es cowork ni booths de escucha. Sirve a Focus Session, Work & Swim y a quien reservó o ya consumió.",
+      "renders": [
+        "assets/renders/pb-salon-living-01.png",
+        "assets/renders/pb-salon-living-03.png"
+      ],
+      "hotspot": {
+        "floor": "pb",
+        "x": 42,
+        "y": 45
+      },
+      "revenue": [
+        "Paquetes Focus",
+        "Consumo mínimo",
+        "Créditos membresía"
+      ]
+    },
+    {
+      "id": "SALON",
+      "name": "Salón",
+      "floor": "pb",
+      "access": "Sólo con reserva",
+      "role": "Encuentros, lectura, workshops",
+      "blurb": "Sala polivalente (ex Cocina/Living en renders): literatura, paneles, workshops y descanso. Alquiler o entrada.",
+      "renders": [
+        "assets/renders/pb-salon-living-02.png",
+        "assets/renders/pb-salon-living-04.png"
+      ],
+      "hotspot": {
+        "floor": "pb",
+        "x": 35,
+        "y": 55
+      },
+      "revenue": [
+        "Entrada",
+        "Alquiler",
+        "Patrocinio editorial"
+      ]
+    },
+    {
+      "id": "MASSAGE",
+      "name": "Cabina",
+      "floor": "pb",
+      "access": "Sólo con reserva",
+      "role": "Masajes para huéspedes",
+      "blurb": "Cabina de masajes pensada sobre todo para huéspedes de la Estancia (hotel boutique). Modular y reversible (~10 m²) si ventilación y privacidad lo permiten — sin obra estructural. También puede sumarse a paquetes de patio (Pausa profunda / Private Escape).",
+      "renders": [
+        "assets/renders/patio-interno-01.png"
+      ],
+      "hotspot": {
+        "floor": "pb",
+        "x": 28,
+        "y": 40
+      },
+      "revenue": [
+        "Comisión / alquiler de bloque"
+      ]
+    },
+    {
+      "id": "GARDEN",
+      "name": "Remanso",
+      "floor": "pb-patio",
+      "access": "Sólo con reserva",
+      "role": "Jardín, pile, quincho",
+      "blurb": "Piscinas, jardín, parrilla/quincho y apoyo gastronómico. Day passes y turnos 2–3 h. Clima y capacidad limitan el uso.",
+      "renders": [
+        "assets/renders/patio-interno-02.png",
+        "assets/renders/jardin-quincho-01.png",
+        "assets/renders/jardin-quincho-02.png",
+        "assets/renders/jardin-parrilla-01.png"
+      ],
+      "hotspot": {
+        "floor": "pb-patio",
+        "x": 35,
+        "y": 50
+      },
+      "revenue": [
+        "Day pass",
+        "Turnos privados",
+        "Paquetes"
+      ]
+    },
+    {
+      "id": "STUDIO",
+      "name": "Surco",
+      "floor": "subsuelo",
+      "access": "Sólo con reserva",
+      "role": "Estudio AV",
+      "blurb": "Grabación, podcast, video, streaming. Horas, producciones B2B y operador under demand. Compatible con sesiones íntimas filmadas.",
+      "renders": [
+        "assets/renders/subsuelo-surco-estudio-01.png"
+      ],
+      "hotspot": {
+        "floor": "subsuelo",
+        "x": 45,
+        "y": 40
+      },
+      "revenue": [
+        "Horas",
+        "Producción",
+        "Edición",
+        "Contratos B2B"
+      ]
+    },
+    {
+      "id": "LOUNGE",
+      "name": "Reverso",
+      "floor": "subsuelo",
+      "access": "Sólo con reserva",
+      "role": "Eventos privados · día lounge / noche club",
+      "blurb": "Mismo espacio de los renders (Vinyl Bar + Club nocturno), reinterpretado: de día lounge íntimo; de noche puede armarse como club según el diseño. En la propuesta comercial NO es club abierto al público: solo eventos privados (amigos del dueño, alquiler chico, o programación que él arme). Ruido acotado por coexistencia con el alojamiento.",
+      "renders": [
+        "assets/renders/subsuelo-reverso-lounge-01.png",
+        "assets/renders/subsuelo-reverso-lounge-02.png",
+        "assets/renders/subsuelo-club-noche-01.png",
+        "assets/renders/subsuelo-club-noche-02.png"
+      ],
+      "modes": [
+        {
+          "id": "day",
+          "label": "Día · lounge íntimo",
+          "renders": [
+            "assets/renders/subsuelo-reverso-lounge-01.png",
+            "assets/renders/subsuelo-reverso-lounge-02.png"
+          ]
+        },
+        {
+          "id": "night",
+          "label": "Noche · club (evento privado)",
+          "renders": [
+            "assets/renders/subsuelo-club-noche-01.png",
+            "assets/renders/subsuelo-club-noche-03.png"
+          ]
+        }
+      ],
+      "hotspot": {
+        "floor": "subsuelo",
+        "x": 22,
+        "y": 50
+      },
+      "revenue": [
+        "Alquiler evento",
+        "Consumo mínimo",
+        "Entrada privada"
+      ]
+    },
+    {
+      "id": "STAY",
+      "name": "Estancia",
+      "floor": "piso1",
+      "access": "Privado",
+      "role": "Alojamiento premium",
+      "blurb": "Habitaciones con anfitrión presente. Desayuno vía logística de Salvia, sin abrir la Estancia al público de calle. Suite Milo fuera del inventario comercial.",
+      "renders": [
+        "assets/renders/piso1-dormitorio-01.png",
+        "assets/renders/piso1-dormitorio-02.png",
+        "assets/renders/piso1-suite-01.png"
+      ],
+      "hotspot": {
+        "floor": "piso1",
+        "x": 55,
+        "y": 45
+      },
+      "revenue": [
+        "Noches",
+        "Extras",
+        "Paquetes Stay & Create"
+      ]
+    },
+    {
+      "id": "SUITE",
+      "name": "Suite Milo",
+      "floor": "piso1",
+      "access": "Privado",
+      "role": "Residencia — no comercial",
+      "blurb": "Residencia privada de Milo. No se alquila. El público y los eventos no circulan por aquí: es casa, no inventario comercial.",
+      "renders": [
+        "assets/renders/piso1-suite-01.png",
+        "assets/renders/piso1-suite-bano-01.png"
+      ],
+      "hotspot": {
+        "floor": "piso1",
+        "x": 30,
+        "y": 40
+      },
+      "revenue": []
+    },
+    {
+      "id": "PRIVATE_SPA",
+      "name": "Spa japonés",
+      "floor": "piso2",
+      "access": "Privado",
+      "role": "Wellness solo huéspedes / residencia",
+      "blurb": "Wellness de segundo piso (renders originales). Exclusivo de huéspedes y residencia. No day pass ni venta al público de PB.",
+      "renders": [
+        "assets/renders/piso2-spa-wellness-01.png",
+        "assets/renders/piso2-spa-wellness-02.png"
+      ],
+      "hotspot": {
+        "floor": "piso2",
+        "x": 50,
+        "y": 48
+      },
+      "revenue": [
+        "Incluido o extra de estadía"
+      ]
+    },
+    {
+      "id": "TERRAZA",
+      "name": "Terraza",
+      "floor": "terraza",
+      "access": "Privado",
+      "role": "Uso privado",
+      "blurb": "Terraza superior de uso privado, ligada a la residencia. No hay render comercial aparte: por ahora solo el plano de Marzano.",
+      "renders": [],
+      "hotspot": {
+        "floor": "terraza",
+        "x": 50,
+        "y": 48
+      },
+      "revenue": []
+    }
+  ]
+}

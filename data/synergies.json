@@ -1,0 +1,57 @@
+{
+  "scale": "0 = nula · 1 = baja · 2 = media · 3 = alta. Hipótesis estratégica, no venta observada.",
+  "units": ["BAR", "WORK", "SALON", "GARDEN", "MASSAGE", "STUDIO", "LOUNGE", "STAY"],
+  "labels": {
+    "BAR": "Salvia",
+    "WORK": "Mesas",
+    "SALON": "Salón",
+    "GARDEN": "Remanso",
+    "MASSAGE": "Cabina",
+    "STUDIO": "Surco",
+    "LOUNGE": "Reverso",
+    "STAY": "Estancia"
+  },
+  "matrix": {
+    "BAR": { "BAR": 0, "WORK": 3, "SALON": 3, "GARDEN": 3, "MASSAGE": 2, "STUDIO": 2, "LOUNGE": 3, "STAY": 3 },
+    "WORK": { "BAR": 3, "WORK": 0, "SALON": 2, "GARDEN": 3, "MASSAGE": 1, "STUDIO": 2, "LOUNGE": 1, "STAY": 1 },
+    "SALON": { "BAR": 3, "WORK": 2, "SALON": 0, "GARDEN": 2, "MASSAGE": 0, "STUDIO": 3, "LOUNGE": 3, "STAY": 1 },
+    "GARDEN": { "BAR": 3, "WORK": 3, "SALON": 2, "GARDEN": 0, "MASSAGE": 3, "STUDIO": 1, "LOUNGE": 1, "STAY": 1 },
+    "MASSAGE": { "BAR": 2, "WORK": 1, "SALON": 0, "GARDEN": 3, "MASSAGE": 0, "STUDIO": 0, "LOUNGE": 0, "STAY": 1 },
+    "STUDIO": { "BAR": 2, "WORK": 2, "SALON": 3, "GARDEN": 1, "MASSAGE": 0, "STUDIO": 0, "LOUNGE": 3, "STAY": 2 },
+    "LOUNGE": { "BAR": 3, "WORK": 1, "SALON": 3, "GARDEN": 1, "MASSAGE": 0, "STUDIO": 3, "LOUNGE": 0, "STAY": 1 },
+    "STAY": { "BAR": 3, "WORK": 1, "SALON": 1, "GARDEN": 1, "MASSAGE": 1, "STUDIO": 2, "LOUNGE": 1, "STAY": 0 }
+  },
+  "comboLogic": [
+    {
+      "pair": ["BAR", "WORK"],
+      "title": "Comida + permanencia",
+        "text": "Focus Session: misma cocina/menú de Salvia; mesas interiores (o afuera) retienen sin saturar el frente de calle."
+    },
+    {
+      "pair": ["BAR", "GARDEN"],
+      "title": "Patio + gastronomía",
+      "text": "Remanso / brunch: ticket mayor por turno; estacionalidad y capacidad."
+    },
+    {
+      "pair": ["GARDEN", "MASSAGE"],
+      "title": "Bienestar premium",
+      "text": "Pausa profunda / Private Escape: alto ticket, bajo volumen."
+    },
+    {
+      "pair": ["STUDIO", "LOUNGE"],
+      "title": "Producción + evento privado",
+      "text": "En crudo / Noche Reverso: un cliente paga estudio + espacio + catering."
+    },
+    {
+      "pair": ["STUDIO", "SALON", "BAR"],
+      "title": "Brand House",
+      "text": "Marca contrata locación, captura y hospitalidad en un solo presupuesto."
+    },
+    {
+      "pair": ["STAY", "BAR"],
+      "title": "Estancia + local",
+      "text": "Desayunos y extras sin abrir spa/suite al público."
+    }
+  ],
+  "cannibalizationNote": "Empaquetar no siempre suma ingresos nuevos: medir si el cliente hubiera pagado cada pieza por separado. Eventos en Reverso o patio pueden bloquear otras reservas — cobrar exclusividad."
+}

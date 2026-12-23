@@ -1,0 +1,202 @@
+{
+  "items": [
+    {
+      "id": "mesa-calle",
+      "name": "Mesa de calle",
+      "kind": "Paquete",
+      "units": ["BAR"],
+      "customer": "Peatón / local",
+      "why": "Consumo diurno healthy frente a specialty coffee",
+      "comboNote": "Ticket unitario recurrente; ancla de flujo a la casa."
+    },
+    {
+      "id": "focus",
+      "name": "Focus Session",
+      "kind": "Paquete",
+      "units": ["WORK", "BAR"],
+      "customer": "Remotos",
+      "why": "2–4 h en mesas interiores (o patio) + misma cocina/menú de Salvia",
+      "comboNote": "Misma cocina y carta del café; asiento fuera del frente de calle para no saturar. Mayor permanencia + ticket comida."
+    },
+    {
+      "id": "work-swim",
+      "name": "Work & Swim",
+      "kind": "Paquete",
+      "units": ["WORK", "GARDEN", "BAR"],
+      "customer": "Remotos",
+      "why": "Bloque trabajo + patio/pile + menú de Salvia",
+      "comboNote": "Misma cocina y carta del café; mesas interiores o afuera para estar. Ticket medio-alto; estacional."
+    },
+    {
+      "id": "brunch",
+      "name": "Brunch botánico",
+      "kind": "Paquete",
+      "units": ["BAR", "GARDEN"],
+      "customer": "Amigos / parejas",
+      "why": "Fin de semana healthy + jardín",
+      "comboNote": "Fines de semana; buen margen de comida + uso de patio."
+    },
+    {
+      "id": "remanso",
+      "name": "Remanso",
+      "kind": "Paquete",
+      "units": ["GARDEN", "BAR"],
+      "customer": "Locales / turistas",
+      "why": "Day pass 2–3 h pile + consumo del local",
+      "comboNote": "Referencia Home Hotel pool day; escala más íntima."
+    },
+    {
+      "id": "pausa",
+      "name": "Pausa profunda",
+      "kind": "Paquete",
+      "units": ["MASSAGE", "GARDEN", "BAR"],
+      "customer": "Premium",
+      "why": "Masaje + pile + comida",
+      "comboNote": "Ticket alto; servicio pensado para huéspedes y paquetes premium."
+    },
+    {
+      "id": "escape",
+      "name": "Private Escape",
+      "kind": "Paquete",
+      "units": ["GARDEN", "MASSAGE", "BAR"],
+      "customer": "Pareja / grupo",
+      "why": "Turno exclusivo del patio + catering",
+      "comboNote": "Alto ticket, bajo volumen; costo de oportunidad del patio."
+    },
+    {
+      "id": "creator",
+      "name": "Creator Day",
+      "kind": "Paquete",
+      "units": ["STUDIO", "BAR"],
+      "customer": "Creadores",
+      "why": "Jornada AV + alimentación in-house",
+      "comboNote": "B2B recurrente potencial; catering suma margen."
+    },
+    {
+      "id": "brand",
+      "name": "Brand House",
+      "kind": "Paquete",
+      "units": ["STUDIO", "SALON", "GARDEN", "BAR"],
+      "customer": "Marcas / agencias",
+      "why": "Locación + producción + catering",
+      "comboNote": "Mayor ticket por evento; un presupuesto, varios ítems."
+    },
+    {
+      "id": "retreat",
+      "name": "Creative Retreat",
+      "kind": "Paquete",
+      "units": ["WORK", "SALON", "GARDEN", "STUDIO", "BAR"],
+      "customer": "Equipos",
+      "why": "Día corporativo: trabajo, patio, estudio y comida",
+      "comboNote": "Bloquea varios recursos — cobrar exclusividad."
+    },
+    {
+      "id": "stay-create",
+      "name": "Stay & Create",
+      "kind": "Paquete",
+      "units": ["STAY", "STUDIO"],
+      "customer": "Artistas B2B",
+      "why": "Estadía + estudio, accesos separados",
+      "comboNote": "Hospitalidad + AV sin mezclar público de calle."
+    },
+    {
+      "id": "casa",
+      "name": "Casa de huéspedes",
+      "kind": "Paquete",
+      "units": ["STAY", "PRIVATE_SPA", "BAR"],
+      "customer": "Huéspedes",
+      "why": "Noche + desayuno del local + spa privado",
+      "comboNote": "Core hospitalidad; spa no se vende a day guests."
+    },
+    {
+      "id": "entre-lineas",
+      "name": "Entre líneas",
+      "kind": "Evento",
+      "modality": "Entrada",
+      "units": ["SALON", "BAR"],
+      "customer": "Lectores / editoriales",
+      "why": "Autores, presentaciones, consumo",
+      "comboNote": "Entrada o patrocinio + consumo en barra."
+    },
+    {
+      "id": "margen",
+      "name": "Margen",
+      "kind": "Evento",
+      "modality": "Consumición mínima",
+      "units": ["SALON"],
+      "customer": "Lectores",
+      "why": "Clubes de lectura y debate",
+      "comboNote": "Bajo costo; fideliza comunidad."
+    },
+    {
+      "id": "voz",
+      "name": "En voz alta",
+      "kind": "Evento",
+      "modality": "Entrada",
+      "units": ["SALON", "LOUNGE"],
+      "customer": "Público cultural",
+      "why": "Narrativa, poesía, música suave",
+      "comboNote": "Reverso solo si es evento privado cerrado."
+    },
+    {
+      "id": "ciclos-canto",
+      "name": "Ciclos de canto",
+      "kind": "Evento",
+      "modality": "Entrada",
+      "units": ["SALON", "BAR"],
+      "customer": "Público musical / coral",
+      "why": "Series de canto, recitales íntimos y ciclos corales",
+      "comboNote": "Programación recurrente; ticket + barra. Alternativa: consumición mínima según el ciclo."
+    },
+    {
+      "id": "sobremesa",
+      "name": "Sobremesa",
+      "kind": "Evento",
+      "modality": "Consumición mínima",
+      "units": ["SALON", "BAR"],
+      "customer": "Curiosos",
+      "why": "Ciencia, filosofía, arte, sociedad",
+      "comboNote": "Consumo + curaduría."
+    },
+    {
+      "id": "lado-b",
+      "name": "Lado B",
+      "kind": "Evento",
+      "modality": "Consumición mínima",
+      "units": ["LOUNGE", "BAR"],
+      "customer": "Melómanos / invitados",
+      "why": "Álbum completo + conversación (evento privado)",
+      "comboNote": "Modo día lounge; alquiler o lista cerrada."
+    },
+    {
+      "id": "en-crudo",
+      "name": "En crudo",
+      "kind": "Evento",
+      "modality": "Entrada",
+      "units": ["STUDIO", "LOUNGE", "BAR"],
+      "customer": "Artistas / invitados",
+      "why": "Acústico filmado + lounge + catering (privado)",
+      "comboNote": "Producción + evento; alto valor combinado."
+    },
+    {
+      "id": "fuego",
+      "name": "A fuego lento",
+      "kind": "Evento",
+      "modality": "Consumición mínima",
+      "units": ["BAR", "GARDEN", "SALON"],
+      "customer": "Food + música",
+      "why": "Encuentro gastronómico con música",
+      "comboNote": "Patio + cocina; clima sensible."
+    },
+    {
+      "id": "reverso-privado",
+      "name": "Noche Reverso",
+      "kind": "Evento",
+      "modality": "Entrada",
+      "units": ["LOUNGE", "BAR"],
+      "customer": "Grupo privado / alquiler",
+      "why": "Modo club nocturno solo para evento cerrado que arma o aprueba el dueño",
+      "comboNote": "Ticket alto / noche; límite de ruido vs. huéspedes arriba."
+    }
+  ]
+}

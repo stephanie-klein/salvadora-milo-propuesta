@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salvadora</title>
+  <script src="data/bundle.js"></script>
+  <style>
+    :root {
+      /* Canva EAFwKvArI54: oro, coral, steel, slate, sage, teal */
+      --ink: #1E2A3A;
+      --marfil: #E8EEF4;
+      --card: #FFFFFF;
+      --gold: #F0C602;
+      --coral: #EA6044;
+      --sky: #85A5CC;
+      --indigo: #496491;
+      --verde: #92C46D;
+      --teal: #297D7D;
+      --plum: #496491;
+      --bosque: #297D7D;
+      --violeta: #496491;
+      --violeta-soft: #85A5CC;
+      --borgona: #EA6044;
+      --lima: #F0C602;
+      --hormigon: #C5D4E4;
+      --madera: #6B5A4E;
+      --muted: #5A6B7D;
+      --line: rgba(30, 42, 58, 0.12);
+      --card-border: rgba(133, 165, 204, 0.4);
+      --night: #496491;
+      --radius: 4px;
+      --font: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+      --sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--marfil);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+    }
+    a { color: var(--indigo); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    a:hover { color: var(--coral); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+
+    /* Sticky bar — slate + oro */
+    header.app {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--night);
+      border-bottom: 3px solid var(--coral);
+    }
+    header.app .inner {
+      max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .brand span {
+      color: #fff; font-weight: 400; font-size: 0.7rem;
+      margin-left: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-family: var(--sans); opacity: 0.85;
+    }
+    nav.tabs { display: flex; flex-wrap: wrap; gap: 3px; flex: 1; }
+    nav.tabs button {
+      border: 0; background: transparent; cursor: pointer;
+      font: inherit; font-size: 0.78rem; padding: 7px 11px;
+      border-radius: 2px; color: #C5D4E4; letter-spacing: 0.02em;
+    }
+    nav.tabs button:hover { color: #fff; background: rgba(234,96,68,0.35); }
+    nav.tabs button.active { background: var(--coral); color: #fff; font-weight: 600; }
+
+    section.panel { display: none; padding-top: 32px; }
+    section.panel.active { display: block; }
+
+    h1 {
+      font-family: var(--font);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    h2 {
+      font-family: var(--font);
+      font-size: 1.45rem;
+      color: var(--indigo);
+      margin: 32px 0 12px;
+      font-weight: 700;
+    }
+    h3 { font-size: 1.05rem; margin: 0 0 6px; color: var(--coral); letter-spacing: 0.02em; font-weight: 700; }
+    .lede { color: var(--muted); max-width: 40rem; margin-bottom: 22px; font-size: 1.05rem; }
+    .tag {
+      display: inline-block; font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.1em; padding: 4px 9px; border-radius: 2px;
+      background: var(--teal); color: #fff; margin-right: 4px; font-weight: 700;
+    }
+    .tag.privado { background: var(--indigo); color: #fff; }
+    .tag.reservado { background: var(--sky); color: var(--ink); }
+    .tag.publico { background: var(--coral); color: #fff; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px; margin: 22px 0;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: var(--radius); padding: 16px 18px;
+      height: 100%;
+      text-align: center;
+    }
+    .stat b { display: block; font-family: var(--font); font-size: 1.85rem; color: var(--ink); font-weight: 700; }
+    .stat:nth-child(1) b { color: var(--coral); }
+    .stat:nth-child(2) b { color: var(--indigo); }
+    .stat:nth-child(3) b { color: var(--teal); }
+    .stat:nth-child(4) b { color: var(--verde); }
+    .stat span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .vision-mosaic {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 8px;
+      height: min(440px, 58vw);
+      margin: 0 0 28px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+    }
+    .vision-mosaic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .vision-mosaic .main {
+      height: 100%;
+      min-height: 0;
+    }
+    .vision-mosaic .side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      min-height: 0;
+      height: 100%;
+    }
+    .vision-mosaic .side img { min-height: 0; height: 100%; }
+    @media (max-width: 700px) {
+      .vision-mosaic {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .vision-mosaic .main { height: 220px; }
+      .vision-mosaic .side {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 140px;
+        height: 140px;
+      }
+    }
+
+    .next-cta {
+      margin-top: 28px;
+      padding-top: 4px;
+    }
+    .next-cta .pill.on {
+      font-size: 0.95rem;
+      padding: 10px 16px;
+    }
+
+    .callout {
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--coral);
+      background: rgba(234,96,68,0.08);
+      padding: 14px 18px; margin: 16px 0; border-radius: var(--radius);
+    }
+    .callout.info { border-left-color: var(--indigo); background: rgba(73,100,145,0.08); }
+    .callout.warn { border-left-color: var(--sky); background: rgba(133,165,204,0.18); }
+    .callout.warn strong, .callout.warn { color: var(--ink); }
+    .callout strong { display: block; margin-bottom: 4px; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--coral); font-weight: 700; }
+    .callout.info strong { color: var(--indigo); }
+    .callout.warn strong { color: var(--ink); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .pill {
+      border: 1px solid var(--card-border); background: var(--card);
+      border-radius: 2px; padding: 6px 12px; font-size: 0.8rem;
+      cursor: pointer; color: var(--ink); letter-spacing: 0.02em; font-weight: 560;
+    }
+    .pill:hover { background: rgba(146,196,109,0.25); border-color: var(--verde); color: var(--ink); }
+    .pill.on { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: stretch; }
+    .grid2.building-layout { align-items: start; }
+    @media (max-width: 800px) {
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+    }
+
+    .card,
+    .space-detail.card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card .body { padding: 14px 16px; flex: 1; }
+    .card .meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .card img.thumb {
+      width: 100%; height: 160px; object-fit: cover; display: block;
+      background: var(--hormigon);
+    }
+
+    /* Building */
+    /* Wrap must hug the image height — otherwise grid stretch puts % tops in empty space */
+    .floor-plan-wrap {
+      position: relative;
+      align-self: start;
+      width: 100%;
+      height: fit-content;
+      line-height: 0;
+      background: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: visible;
+    }
+    .floor-plan-wrap img.plan {
+      width: 100%;
+      display: block;
+      height: auto;
+      border-radius: var(--radius);
+      vertical-align: top;
+    }
+    .hotspot {
+      position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+      border-radius: 50%; background: var(--coral); border: 2px solid #fff;
+      cursor: pointer; z-index: 2;
+      transition: transform 0.15s;
+      padding: 0; appearance: none;
+    }
+    .hotspot:hover, .hotspot.on { transform: scale(1.3); background: var(--teal); border-color: #fff; }
+    .hotspot::after {
+      content: attr(data-label);
+      position: absolute; left: 22px; top: -2px; white-space: nowrap;
+      font-size: 0.68rem; letter-spacing: 0.04em; background: var(--indigo); color: #fff;
+      padding: 3px 7px; border-radius: 2px; opacity: 0; pointer-events: none; font-weight: 600;
+    }
+    .hotspot:hover::after, .hotspot.on::after { opacity: 1; }
+
+    .space-detail img.hero {
+      width: 100%; max-height: 320px; object-fit: cover; border-radius: var(--radius);
+      background: var(--hormigon); margin-bottom: 10px;
+    }
+    .render-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; justify-content: center; }
+    .render-row img {
+      height: 88px; width: auto; border-radius: 6px; cursor: pointer;
+      border: 2px solid transparent; opacity: 0.85;
+    }
+    .render-row img.on { border-color: var(--coral); opacity: 1; }
+
+    /* Building photo carousel — full width (avoid aspect-ratio + max-height shrinking width) */
+    .building-carousel {
+      margin-top: 16px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .building-carousel .stage {
+      position: relative;
+      width: 100%;
+      height: min(420px, 52vw);
+      background: #2F4568;
+    }
+    .building-carousel .stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .building-carousel .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(20, 18, 26, 0.78);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+      line-height: 1;
+    }
+    .building-carousel .nav-btn:hover { background: var(--coral); }
+    .building-carousel .nav-btn.prev { left: 12px; }
+    .building-carousel .nav-btn.next { right: 12px; }
+    .building-carousel .caption {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .building-carousel .dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .building-carousel .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background: var(--hormigon);
+      cursor: pointer;
+    }
+    .building-carousel .dot.on { background: var(--coral); }
+    .building-carousel .thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      justify-content: center;
+      align-items: center;
+      padding: 0 14px 14px;
+      width: 100%;
+    }
+    .building-carousel .thumbs img {
+      height: 64px;
+      width: auto;
+      border-radius: 4px;
+      cursor: pointer;
+      opacity: 0.65;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+    }
+    .building-carousel .thumbs img.on {
+      opacity: 1;
+      border-color: var(--coral);
+    }
+
+    table.data {
+      width: 100%; border-collapse: collapse; font-size: 0.95rem;
+      background: var(--card); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+    table.data th, table.data td {
+      text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.data th { background: var(--indigo); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; font-weight: 700; }
+    table.data tr:last-child td { border-bottom: 0; }
+
+    .matrix {
+      display: grid; gap: 3px;
+      grid-template-columns: 72px repeat(8, minmax(36px, 1fr));
+      font-size: 0.72rem; overflow-x: auto;
+    }
+    .matrix .cell {
+      padding: 8px 4px; text-align: center; background: var(--card);
+      border-radius: 2px; border: 1px solid var(--card-border);
+    }
+    .matrix .head { font-weight: 700; color: var(--muted); writing-mode: horizontal-tb; }
+    .matrix .rowhead { text-align: left; font-weight: 700; color: var(--ink); background: transparent; border: 0; }
+    .matrix .s0 { background: #DDE5EE; color: #8A929E; }
+    .matrix .s1 { background: rgba(146,196,109,0.35); color: var(--ink); }
+    .matrix .s2 { background: rgba(133,165,204,0.45); color: var(--ink); }
+    .matrix .s3 { background: var(--coral); color: #fff; font-weight: 700; border-color: var(--coral); }
+    .matrix .cell.sel { outline: 2px solid var(--indigo); outline-offset: -1px; }
+
+    .slider-row {
+      display: grid; grid-template-columns: 1fr 100px; gap: 8px; align-items: center;
+      margin-bottom: 10px; font-size: 0.85rem;
+    }
+    .slider-row input[type=range] { width: 100%; accent-color: var(--coral); }
+    .slider-row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--indigo); font-weight: 700; }
+
+    .opex-explorer {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) 1.1fr;
+      gap: 16px;
+      align-items: start;
+      margin-top: 14px;
+    }
+    .opex-live { min-width: 0; }
+    .opex-sliders { min-width: 0; }
+    @media (max-width: 800px) {
+      .opex-explorer { grid-template-columns: 1fr; }
+    }
+    .coverage {
+      margin-top: 0; padding: 18px 20px; border-radius: var(--radius);
+      background: var(--indigo); color: #fff; border: 1px solid var(--card-border);
+    }
+    .coverage .big { font-family: var(--font); font-size: 2.1rem; letter-spacing: -0.02em; }
+    .coverage.ok { background: var(--indigo); }
+    .coverage.low { background: var(--coral); }
+
+    footer.note {
+      margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
+      font-size: 0.72rem; color: var(--muted); letter-spacing: 0.03em;
+    }
+
+    .empty { color: var(--muted); font-size: 0.9rem; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="inner">
+      <a class="brand" href="#vision">Salvadora<span>Palermo Soho</span></a>
+      <nav class="tabs" id="nav"></nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="panel active" id="vision"></section>
+    <section class="panel" id="edificio"></section>
+    <section class="panel" id="acceso"></section>
+    <section class="panel" id="oferta"></section>
+    <section class="panel" id="rentabilidad"></section>
+    <section class="panel" id="membresias"></section>
+    <section class="panel" id="opex"></section>
+    <section class="panel" id="mercado"></section>
+
+    <footer class="note">
+      Uso local · no publicar sin autorización del dueño · fuentes en
+      Salvadora_Research_and_Project_Brief.md · renders Marzano 01/10/2026 ·
+      cifras OPEX = hipótesis exploratorias.
+    </footer>
+  </div>
+
+  <script>
+(function () {
+  const D = window.SALVADORA;
+  if (!D) {
+    document.body.innerHTML = "<p style='padding:2rem'>Falta data/bundle.js</p>";
+    return;
+  }
+
+  const TABS = [
+    { id: "vision", label: "Visión" },
+    { id: "acceso", label: "Público / privado" },
+    { id: "edificio", label: "Edificio" },
+    { id: "oferta", label: "Paquetes" },
+    { id: "membresias", label: "Membresías" },
+    { id: "mercado", label: "Mercado" },
+    { id: "opex", label: "OPEX" },
+    { id: "rentabilidad", label: "Rentabilidad" },
+  ];
+
+  const spaceById = Object.fromEntries(D.spaces.spaces.map((s) => [s.id, s]));
+  const state = {
+    floor: "pb",
+    spaceId: "BAR",
+    photoIdx: 0,
+    loungeMode: "day",
+    offerKind: "Todos",
+    synUnit: "BAR",
+    priceBand: "Todos",
+    compCat: "Todos",
+    opex: Object.fromEntries(D.opex_notes.levers.map((l) => [l.id, l.default])),
+  };
+
+  /* —— Nav —— */
+  const nav = document.getElementById("nav");
+  TABS.forEach((t) => {
+    const b = document.createElement("button");
+    b.textContent = t.label;
+    b.dataset.id = t.id;
+    if (t.id === "vision") b.classList.add("active");
+    b.addEventListener("click", () => show(t.id));
+    nav.appendChild(b);
+  });
+
+  function show(id) {
+    document.querySelectorAll("section.panel").forEach((p) => p.classList.toggle("active", p.id === id));
+    nav.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.id === id));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function appendNextCta(panelId) {
+    const panel = document.getElementById(panelId);
+    if (!panel) return;
+    panel.querySelectorAll(".next-cta").forEach((el) => el.remove());
+    const i = TABS.findIndex((t) => t.id === panelId);
+    if (i < 0) return;
+    const isLast = i === TABS.length - 1;
+    const next = isLast ? TABS[0] : TABS[i + 1];
+    const label = isLast ? "Volver a Visión" : next.label;
+    const wrap = document.createElement("p");
+    wrap.className = "next-cta";
+    wrap.innerHTML = `<button class="pill on" type="button">${esc(label)} →</button>`;
+    wrap.querySelector("button").onclick = () => show(next.id);
+    panel.appendChild(wrap);
+  }
+
+  function accessTag(a) {
+    const raw = String(a || "");
+    const c =
+      raw === "Privado" || raw === "PRIVADO"
+        ? "privado"
+        : raw.indexOf("reserva") !== -1 || raw === "Reservado"
+          ? "reservado"
+          : "publico";
+    const label =
+      c === "privado" ? "PRIVADO" : c === "reservado" ? "Sólo con reserva" : "Público";
+    return `<span class="tag ${c}">${label}</span>`;
+  }
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString("es-AR");
+  }
+
+  /* —— Vision —— */
+  function renderVision() {
+    const nSpaces = D.spaces.spaces.length;
+    const nPkg = D.packages.items.filter((i) => i.kind === "Paquete").length;
+    const nEv = D.packages.items.filter((i) => i.kind === "Evento").length;
+    const nRefs = D.competitors.items.length;
+    document.getElementById("vision").innerHTML = `
+      <div class="vision-mosaic" aria-hidden="true">
+        <img class="main" src="assets/renders/jardin-quincho-01.png" alt="" />
+        <div class="side">
+          <img src="assets/renders/salvia-bar-cafe-03.png" alt="" />
+          <img src="assets/renders/piso1-suite-01.png" alt="" />
+        </div>
+      </div>
+      <p class="tag">Palermo Soho</p>
+      <h1>Otra forma de estar</h1>
+      <p class="lede">
+        Casa en Palermo Soho: local gastronómico a la calle, patio y pile,
+        estudio, eventos privados en el subsuelo, y hospitalidad premium arriba —
+        mientras Milo vive en su suite.
+      </p>
+      <div class="stats">
+        <div class="stat"><b>${nSpaces}</b><span>Ambientes</span></div>
+        <div class="stat"><b>${nPkg}</b><span>Paquetes</span></div>
+        <div class="stat"><b>${nEv}</b><span>Formatos de evento</span></div>
+        <div class="stat"><b>${nRefs}</b><span>Referentes de mercado</span></div>
+      </div>
+      <div class="callout info">
+        <strong>North star</strong>
+        Prioridad: un hub tranquilo, social y flexible — para estar, crear y encontrarse
+        sin forzar el ritmo. Si se cubren los costos manteniendo esa calidad, alcanza.
+        No maximizar ingresos a costa de la calma, la identidad o la vida privada.
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="body">
+          <h3>Qué es</h3>
+          <p>Umbrella brand: gastronomía diurna, bienestar, creación y encuentros —
+          sin que la vida social gire solo alrededor del alcohol o la noche abierta al público.</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <h3>Privacidad de casa</h3>
+          <p>Suite Milo y spa japonés superior fuera del inventario público.
+          Eventos y day guests no suben a las plantas de vivienda.</p>
+        </div></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="card" style="overflow:hidden">
+          <img src="assets/renders/fachada-01.png" alt="Fachada" style="width:100%;height:180px;object-fit:cover;display:block" />
+          <div class="body"><h3>Calle</h3><p style="margin:0;font-size:0.9rem;color:var(--muted)">Frente gastronómico a El Salvador — ancla de flujo diurno.</p></div>
+        </div>
+        <div class="card" style="overflow:hidden">
+          <img src="assets/renders/pb-salon-living-02.png" alt="Salón" style="width:100%;height:180px;object-fit:cover;display:block" />
+          <div class="body"><h3>Casa</h3><p style="margin:0;font-size:0.9rem;color:var(--muted)">Salón, patio y estancia arriba — una sola casa, capas de acceso.</p></div>
+        </div>
+      </div>
+      <div class="callout warn" style="margin-top:16px">
+        <strong>Nombres tentativos</strong>
+        Salvia, Remanso, Surco, Reverso, Estancia y el resto de nombres de espacios
+        son provisorios — se pueden cambiar. Sirven para hablar del proyecto, no son
+        marca registrada ni definitivos.
+      </div>
+    `;
+    appendNextCta("vision");
+  }
+
+  /* —— Edificio —— */
+  function spaceForFloor(floorId, preferredId) {
+    const onFloor = D.spaces.spaces.filter(
+      (s) => s.floor === floorId || (s.hotspot && s.hotspot.floor === floorId)
+    );
+    if (!onFloor.length) return null;
+    return onFloor.find((s) => s.id === preferredId) || onFloor[0];
+  }
+
+  function rendersForSpace(space) {
+    if (space && space.modes && space.modes.length) {
+      const mode =
+        space.modes.find((m) => m.id === state.loungeMode) || space.modes[0];
+      return { mode, renders: (mode && mode.renders) || space.renders || [] };
+    }
+    return { mode: null, renders: (space && space.renders) || [] };
+  }
+
+  function renderEdificio() {
+    const floors = D.spaces.floors;
+    const floor = floors.find((f) => f.id === state.floor) || floors[0];
+    const space = spaceForFloor(state.floor, state.spaceId) || spaceById[state.spaceId] || D.spaces.spaces[0];
+    state.spaceId = space.id;
+    const hotspots = D.spaces.spaces.filter((s) => s.hotspot && s.hotspot.floor === state.floor);
+    const { mode, renders } = rendersForSpace(space);
+    const isSubsuelo = state.floor === "subsuelo";
+    const studio = spaceById.STUDIO;
+    const modeLabel = mode ? ` — ${mode.label}` : "";
+
+    document.getElementById("edificio").innerHTML = `
+      <h1>Edificio</h1>
+      <p class="lede">Elegí un piso, tocá un punto en el plano y mirá la ficha + renders (Marzano).</p>
+      <div class="pills" id="floor-pills"></div>
+      <p class="meta" style="color:var(--muted);font-size:0.85rem;margin:0 0 10px">${esc(floor.note || "")}</p>
+      ${isSubsuelo ? `
+      <div class="callout">
+        <strong>Regla comercial · subsuelo</strong>
+        En los renders originales hay Vinyl Bar y Club nocturno. En Salvadora es el mismo
+        espacio con dos atmósferas — pero <strong>solo para eventos privados</strong>.
+        No es un club abierto al público. Surco (estudio) se alquila por horas / B2B.
+        Ruido y horario: priorizar descanso de huéspedes en plantas superiores.
+      </div>` : ""}
+      <div class="grid2 building-layout">
+        <div class="space-detail card">
+          <div class="body">
+            <div class="meta">${accessTag(space.access)} ${esc(space.role)}</div>
+            <h2 style="margin-top:0">${esc(space.name)}${esc(modeLabel)}</h2>
+            <p>${esc(space.blurb)}</p>
+            ${isSubsuelo && space.id === "LOUNGE" && studio ? `
+            <h3 style="margin-top:16px">${esc(studio.name)}</h3>
+            <p>${esc(studio.blurb)}</p>` : ""}
+            ${space.revenue && space.revenue.length ? `<p><strong>Ingresos:</strong> ${space.revenue.map(esc).join(" · ")}</p>` : ""}
+          </div>
+        </div>
+        <div class="floor-plan-wrap" id="plan-wrap">
+          <img class="plan" src="${esc(floor.plan)}" alt="Plano ${esc(floor.label)}" />
+        </div>
+      </div>
+      ${space.modes && space.modes.length ? `<div class="pills" id="mode-pills" style="margin-top:12px"></div>` : ""}
+      ${renders.length ? `
+      <div class="building-carousel" id="building-carousel">
+        <div class="stage">
+          <button type="button" class="nav-btn prev" id="car-prev" aria-label="Anterior">‹</button>
+          <img id="car-img" src="${esc(renders[0])}" alt="${esc(space.name)}" />
+          <button type="button" class="nav-btn next" id="car-next" aria-label="Siguiente">›</button>
+        </div>
+        <div class="caption">
+          <span id="car-label">${esc(space.name)}${esc(modeLabel)} · foto 1 / ${renders.length}</span>
+          <div class="dots" id="car-dots"></div>
+        </div>
+        <div class="thumbs" id="car-thumbs"></div>
+      </div>` : ""}
+    `;
+
+    const pills = document.getElementById("floor-pills");
+    floors.forEach((f) => {
+      const b = document.createElement("button");
+      b.className = "pill" + (f.id === state.floor ? " on" : "");
+      b.type = "button";
+      b.textContent = f.label;
+      b.onclick = () => {
+        state.floor = f.id;
+        const first = spaceForFloor(f.id);
+        if (first) state.spaceId = first.id;
+        state.photoIdx = 0;
+        renderEdificio();
+      };
+      pills.appendChild(b);
+    });
+
+    const modePills = document.getElementById("mode-pills");
+    if (modePills && space.modes) {
+      space.modes.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill" + (m.id === state.loungeMode ? " on" : "");
+        b.textContent = m.label;
+        b.onclick = () => {
+          state.loungeMode = m.id;
+          state.photoIdx = 0;
+          renderEdificio();
+        };
+        modePills.appendChild(b);
+      });
+    }
+
+    const wrap = document.getElementById("plan-wrap");
+    hotspots.forEach((s) => {
+      const h = document.createElement("button");
+      h.type = "button";
+      h.className = "hotspot" + (s.id === state.spaceId ? " on" : "");
+      h.style.left = s.hotspot.x + "%";
+      h.style.top = s.hotspot.y + "%";
+      h.dataset.label = s.name;
+      h.title = s.name;
+      h.onclick = () => {
+        state.spaceId = s.id;
+        state.photoIdx = 0;
+        renderEdificio();
+      };
+      wrap.appendChild(h);
+    });
+
+    if (renders.length) {
+      let idx = Math.min(state.photoIdx || 0, renders.length - 1);
+      const img = document.getElementById("car-img");
+      const label = document.getElementById("car-label");
+      const dots = document.getElementById("car-dots");
+      const thumbs = document.getElementById("car-thumbs");
+      const captionBase = `${space.name}${modeLabel}`;
+
+      function show(i) {
+        idx = (i + renders.length) % renders.length;
+        state.photoIdx = idx;
+        img.src = renders[idx];
+        label.textContent = `${captionBase} · foto ${idx + 1} / ${renders.length}`;
+        dots.querySelectorAll(".dot").forEach((d, di) => d.classList.toggle("on", di === idx));
+        thumbs.querySelectorAll("img").forEach((t, ti) => t.classList.toggle("on", ti === idx));
+      }
+
+      renders.forEach((src, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot" + (i === idx ? " on" : "");
+        dot.setAttribute("aria-label", `Foto ${i + 1}`);
+        dot.onclick = () => show(i);
+        dots.appendChild(dot);
+
+        const th = document.createElement("img");
+        th.src = src;
+        th.alt = "";
+        if (i === idx) th.classList.add("on");
+        th.onclick = () => show(i);
+        thumbs.appendChild(th);
+      });
+
+      document.getElementById("car-prev").onclick = () => show(idx - 1);
+      document.getElementById("car-next").onclick = () => show(idx + 1);
+      show(idx);
+    }
+    appendNextCta("edificio");
+  }
+
+  /* —— Acceso —— */
+  function renderAcceso() {
+    const groups = [
+      {
+        key: "Público",
+        match: (s) => s.access === "Público",
+        blurb: "Walk-in de calle: entrás sin reserva.",
+      },
+      {
+        key: "Sólo con reserva",
+        match: (s) =>
+          s.access === "Sólo con reserva" || s.access === "Reservado",
+        blurb: "Hay que reservar turno o cupo — no es acceso libre desde la calle.",
+      },
+      {
+        key: "PRIVADO",
+        match: (s) => s.access === "Privado",
+        blurb: "Casa / residencia: fuera del inventario público.",
+      },
+    ];
+    document.getElementById("acceso").innerHTML = `
+      <h1>Público vs. privado</h1>
+      <p class="lede">Tres capas de acceso. Milo vive arriba: eso define horarios, ruido y circulación.</p>
+      <div class="grid3" id="access-cols"></div>
+      <div class="callout warn">
+        <strong>Privacidad de casa</strong>
+        Circulación de eventos y day guests no sube a plantas de alojamiento.
+        Spa superior no se vende al público de PB. Desayunos del local llegan por logística separada.
+      </div>
+    `;
+    const cols = document.getElementById("access-cols");
+    groups.forEach((g) => {
+      const list = D.spaces.spaces.filter(g.match);
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="body"><h3 style="margin-bottom:4px">${accessTag(g.key)}</h3><p style="margin:0 0 10px;font-size:0.85rem;color:var(--muted)">${esc(g.blurb)}</p></div>`;
+      const body = card.querySelector(".body");
+      list.forEach((s) => {
+        const p = document.createElement("p");
+        p.style.margin = "8px 0";
+        p.innerHTML = `<strong>${esc(s.name)}</strong><br/><span style="color:var(--muted);font-size:0.85rem">${esc(s.role)}</span>`;
+        body.appendChild(p);
+      });
+      cols.appendChild(card);
+    });
+    appendNextCta("acceso");
+  }
+
+  /* —— Oferta —— */
+  function renderOferta() {
+    const kinds = ["Todos", "Paquete", "Evento"];
+    const items = D.packages.items.filter(
+      (i) => state.offerKind === "Todos" || i.kind === state.offerKind
+    );
+    document.getElementById("oferta").innerHTML = `
+      <h1>Paquetes y eventos</h1>
+      <p class="lede">Combinaciones a testear. Focus y Work &amp; Swim se sientan en mesas interiores (y hay mesas afuera para estar) — no en el frente de café de calle — pero usan la misma cocina y menú de Salvia. Los eventos se monetizan con <strong>entrada</strong> o <strong>consumición mínima</strong>.</p>
+      <div class="pills" id="offer-pills"></div>
+      <table class="data"><thead><tr>
+        <th>Nombre</th><th>Tipo</th><th>Modalidad</th><th>Cliente</th><th>Por qué</th><th>Usa</th><th>Nota de combo</th>
+      </tr></thead><tbody id="offer-body"></tbody></table>
+    `;
+    const pills = document.getElementById("offer-pills");
+    kinds.forEach((k) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (k === state.offerKind ? " on" : "");
+      b.textContent = k;
+      b.onclick = () => {
+        state.offerKind = k;
+        renderOferta();
+      };
+      pills.appendChild(b);
+    });
+    const tbody = document.getElementById("offer-body");
+    items.forEach((o) => {
+      const tr = document.createElement("tr");
+      const modality = o.kind === "Evento" ? (o.modality || "—") : "—";
+      tr.innerHTML = `
+        <td><strong>${esc(o.name)}</strong></td>
+        <td>${esc(o.kind)}</td>
+        <td>${esc(modality)}</td>
+        <td>${esc(o.customer)}</td>
+        <td>${esc(o.why)}</td>
+        <td>${o.units.map((u) => esc((spaceById[u] && spaceById[u].name) || u)).join(" · ")}</td>
+        <td>${esc(o.comboNote || "")}</td>`;
+      tbody.appendChild(tr);
+    });
+    appendNextCta("oferta");
+  }
+
+  /* —— Rentabilidad —— */
+  function renderRentabilidad() {
+    const syn = D.synergies;
+    const units = syn.units;
+    const selected = state.synUnit;
+    const partners = units
+      .filter((u) => u !== selected)
+      .map((u) => ({ id: u, score: syn.matrix[selected][u] }))
+      .sort((a, b) => b.score - a.score);
+    const related = D.packages.items.filter((p) => p.units.includes(selected));
+
+    let matrixHtml = `<div class="cell"></div>`;
+    units.forEach((u) => {
+      matrixHtml += `<div class="cell head">${esc(syn.labels[u])}</div>`;
+    });
+    units.forEach((row) => {
+      matrixHtml += `<div class="cell rowhead">${esc(syn.labels[row])}</div>`;
+      units.forEach((col) => {
+        const s = syn.matrix[row][col];
+        const sel = row === selected || col === selected ? " sel" : "";
+        matrixHtml += `<div class="cell s${s}${sel}">${s === 0 ? "—" : s}</div>`;
+      });
+    });
+
+    document.getElementById("rentabilidad").innerHTML = `
+      <h1>Rentabilidad por combinación</h1>
+      <p class="lede">${esc(syn.scale)}</p>
+      <div class="pills" id="syn-pills"></div>
+      <div class="matrix" style="margin:14px 0 20px">${matrixHtml}</div>
+      <div class="grid2">
+        <div class="card"><div class="body">
+          <h3>Mejores pares con ${esc(syn.labels[selected])}</h3>
+          <div id="syn-partners"></div>
+        </div></div>
+        <div class="card"><div class="body">
+          <h3>Ofertas que usan esta unidad</h3>
+          <div id="syn-pkgs"></div>
+        </div></div>
+      </div>
+      <h2>Lógica de ticket</h2>
+      <div class="grid2" id="combo-logic"></div>
+      <div class="callout warn"><strong>Canibalización</strong>${esc(syn.cannibalizationNote)}</div>
+    `;
+
+    const pills = document.getElementById("syn-pills");
+    units.forEach((u) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (u === selected ? " on" : "");
+      b.textContent = syn.labels[u];
+      b.onclick = () => {
+        state.synUnit = u;
+        renderRentabilidad();
+      };
+      pills.appendChild(b);
+    });
+
+    const part = document.getElementById("syn-partners");
+    partners.forEach((p) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)";
+      row.innerHTML = `<span>${esc(syn.labels[p.id])}</span><span class="tag">${p.score === 3 ? "Alta" : p.score === 2 ? "Media" : p.score === 1 ? "Baja" : "—"}</span>`;
+      part.appendChild(row);
+    });
+
+    const pkgs = document.getElementById("syn-pkgs");
+    related.forEach((p) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)";
+      row.innerHTML = `<span>${esc(p.name)}</span><span class="tag">${esc(p.kind)}</span>`;
+      pkgs.appendChild(row);
+    });
+
+    const logic = document.getElementById("combo-logic");
+    syn.comboLogic.forEach((c) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="body"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`;
+      logic.appendChild(card);
+    });
+    appendNextCta("rentabilidad");
+  }
+
+  /* —— Membresías —— */
+  function renderMembresias() {
+    const m = D.memberships;
+    const rows = m.rows || [];
+    let head = "<th>Qué incluye (por mes)</th>";
+    m.tiers.forEach((t) => {
+      head += `<th>${esc(t.name)}</th>`;
+    });
+    let body = "";
+    rows.forEach((row) => {
+      const isPrice = row.kind === "price";
+      body += `<tr${isPrice ? ' style="background:rgba(73,100,145,0.08)"' : ""}><td><strong>${esc(row.label)}</strong></td>`;
+      m.tiers.forEach((t) => {
+        const val = (t.perMonth && t.perMonth[row.id]) || "—";
+        body += `<td>${isPrice ? `<strong>${esc(val)}</strong>` : esc(val)}</td>`;
+      });
+      body += "</tr>";
+    });
+    const cards = m.tiers
+      .map(
+        (t) => `<div class="card"><div class="body">
+          <h3>${esc(t.name)}</h3>
+          <p style="margin:0 0 6px;font-family:var(--font);font-size:1.35rem;color:var(--indigo);font-weight:700">${esc(t.priceApprox)}</p>
+          <p style="margin:0;font-size:0.9rem;color:var(--muted)">${esc(t.blurb || "")}</p>
+        </div></div>`
+      )
+      .join("");
+    document.getElementById("membresias").innerHTML = `
+      <h1>Membresías</h1>
+      <p class="lede">${esc(m.note)}</p>
+      <div class="callout warn">
+        <strong>Qué no incluye</strong>
+        ${esc(m.exclusions || "Suite Milo, spa superior y habitaciones de Estancia se reservan aparte.")}
+      </div>
+      <div class="grid2" style="margin:16px 0">${cards}</div>
+      <div class="callout info">
+        <strong>Precios exploratorios</strong>
+        ${esc(m.priceDisclaimer || "")}
+      </div>
+      <table class="data"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
+    `;
+    appendNextCta("membresias");
+  }
+
+  /* —— OPEX —— */
+  function calcOpex() {
+    const v = state.opex;
+    const bar = v.barDays * v.barCovers * v.barTicket;
+    const pool = v.poolSlots * v.poolPrice;
+    const studio = v.studioHours * v.studioRate;
+    const events = v.privateEvents * v.eventFee;
+    const stay = v.roomsSold * v.adr;
+    const total = bar + pool + studio + events + stay;
+    const cov = v.fixedOpex > 0 ? (total / v.fixedOpex) * 100 : 0;
+    return { bar, pool, studio, events, stay, total, cov };
+  }
+
+  function renderOpex() {
+    const o = D.opex_notes;
+    const c = calcOpex();
+    document.getElementById("opex").innerHTML = `
+      <h1>OPEX light</h1>
+      <p class="lede">${esc(o.northStar)}</p>
+      <div class="grid3" id="cost-centers"></div>
+      <h2>Explorador de sensibilidad</h2>
+      <div class="callout info">
+        <strong>Precios de partida = referentes en Palermo</strong>
+        ${esc(o.explorerIntro || "")}
+        <ul style="margin:10px 0 0;padding-left:18px">
+          ${o.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="opex-explorer">
+        <div class="opex-live">
+          <div class="coverage ${c.cov >= 100 ? "ok" : "low"}" id="coverage-box">
+            <div>Cobertura operativa (exploratoria)</div>
+            <div class="big">${fmt(c.cov)}%</div>
+            <div>Ingresos exploratorios ${fmt(c.total)} / OPEX fijo ${fmt(state.opex.fixedOpex)}</div>
+          </div>
+          <div class="card" style="margin-top:12px"><div class="body" id="opex-breakdown"></div></div>
+        </div>
+        <div class="opex-sliders">
+          <h3 style="margin-top:0;color:var(--indigo)">Mové las variables</h3>
+          <div id="sliders"></div>
+        </div>
+      </div>
+    `;
+
+    const cc = document.getElementById("cost-centers");
+    o.costCenters.forEach((x) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="body"><h3>${esc(x.name)}</h3><p style="font-size:0.85rem">${esc(x.includes)}</p><p style="font-size:0.8rem;color:var(--muted)">${esc(x.rule)}</p></div>`;
+      cc.appendChild(card);
+    });
+
+    const kindLabel = { price: "Precio referente", volume: "Volumen", cost: "Costo" };
+    const sliders = document.getElementById("sliders");
+    o.levers.forEach((l) => {
+      const row = document.createElement("div");
+      row.className = "slider-row";
+      const badge = l.kind
+        ? `<span class="tag" style="margin:0 0 4px">${esc(kindLabel[l.kind] || l.kind)}</span>`
+        : "";
+      row.innerHTML = `
+        <div>
+          ${badge}
+          <div>${esc(l.label)}</div>
+          <div style="font-size:0.72rem;color:var(--muted)">${esc(l.hint)}</div>
+          <input type="range" min="${l.min}" max="${l.max}" value="${state.opex[l.id]}" data-id="${l.id}" />
+        </div>
+        <div class="val" id="val-${l.id}">${fmt(state.opex[l.id])}</div>`;
+      sliders.appendChild(row);
+    });
+
+    sliders.querySelectorAll("input[type=range]").forEach((input) => {
+      input.addEventListener("input", () => {
+        state.opex[input.dataset.id] = Number(input.value);
+        document.getElementById("val-" + input.dataset.id).textContent = fmt(Number(input.value));
+        updateOpexNumbers();
+      });
+    });
+
+    updateOpexNumbers();
+    appendNextCta("opex");
+  }
+
+  function updateOpexNumbers() {
+    const c = calcOpex();
+    const box = document.getElementById("coverage-box");
+    const br = document.getElementById("opex-breakdown");
+    if (!box || !br) return;
+    box.className = "coverage " + (c.cov >= 100 ? "ok" : "low");
+    box.innerHTML = `
+      <div>Cobertura operativa (hipótesis)</div>
+      <div class="big">${fmt(c.cov)}%</div>
+      <div>Ingresos exploratorios ${fmt(c.total)} / OPEX fijo ${fmt(state.opex.fixedOpex)}</div>`;
+    br.innerHTML = `
+      <h3>Desglose exploratorio (ARS / mes)</h3>
+      <p>Salvia ≈ <strong>${fmt(c.bar)}</strong></p>
+      <p>Remanso (pile) ≈ <strong>${fmt(c.pool)}</strong></p>
+      <p>Surco (estudio) ≈ <strong>${fmt(c.studio)}</strong></p>
+      <p>Reverso (eventos privados) ≈ <strong>${fmt(c.events)}</strong></p>
+      <p>Estancia (noches) ≈ <strong>${fmt(c.stay)}</strong></p>
+      <p style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">Total ≈ <strong>${fmt(c.total)}</strong></p>
+      <p style="font-size:0.75rem;color:var(--muted)">Sin costos variables ni impuestos.</p>`;
+  }
+
+  /* —— Mercado —— */
+  function renderMercado() {
+    const comps = D.competitors.items.filter(
+      (c) => state.compCat === "Todos" || c.category === state.compCat
+    );
+    const bands = ["Todos", ...new Set(D.prices.items.map((p) => p.band))];
+    const prices = D.prices.items.filter(
+      (p) => state.priceBand === "Todos" || p.band === state.priceBand
+    );
+    const cats = ["Todos", ...new Set(D.competitors.items.map((c) => c.category))];
+
+    document.getElementById("mercado").innerHTML = `
+      <h1>Mercado y precios</h1>
+      <div class="callout info"><strong>Hallazgo</strong>${esc(D.competitors.finding)}</div>
+      <h2>Competidores / referentes</h2>
+      <div class="pills" id="comp-pills"></div>
+      <table class="data"><thead><tr><th>Negocio</th><th>Rubro</th><th>Oferta</th><th>Ángulo Salvadora</th></tr></thead>
+      <tbody id="comp-body"></tbody></table>
+      <h2>Precios de referencia (${esc(D.prices.asOf)})</h2>
+      <p class="lede">${esc(D.prices.disclaimer)}</p>
+      <div class="pills" id="price-pills"></div>
+      <table class="data"><thead><tr><th>Oferta</th><th>Precio</th><th>Rubro</th><th>Fuente</th></tr></thead>
+      <tbody id="price-body"></tbody></table>
+      <p class="lede" style="margin-top:8px;font-size:0.8rem">Los links abren la página de donde salió el precio (dic 2026).</p>
+      <div class="callout warn" style="margin-top:16px">
+        <strong>Pendiente P0</strong>
+        Geocodificar competencia (500 m / 1 km / 3 km), visitas a Cuervo, Roland,
+        Casa Caravan y Nalüa, y confirmar inventario de habitaciones con el dueño.
+      </div>
+    `;
+
+    const cp = document.getElementById("comp-pills");
+    cats.forEach((cat) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (cat === state.compCat ? " on" : "");
+      b.textContent = cat;
+      b.onclick = () => {
+        state.compCat = cat;
+        renderMercado();
+      };
+      cp.appendChild(b);
+    });
+
+    const cb = document.getElementById("comp-body");
+    comps.forEach((c) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><strong>${esc(c.name)}</strong><br/><span style="color:var(--muted);font-size:0.8rem">${esc(c.address)}</span></td>
+        <td>${esc(c.category)}</td><td>${esc(c.offer)}</td><td>${esc(c.angle)}</td>`;
+      cb.appendChild(tr);
+    });
+
+    const pp = document.getElementById("price-pills");
+    bands.forEach((band) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (band === state.priceBand ? " on" : "");
+      b.textContent = band;
+      b.onclick = () => {
+        state.priceBand = band;
+        renderMercado();
+      };
+      pp.appendChild(b);
+    });
+
+    const pb = document.getElementById("price-body");
+    prices.forEach((p) => {
+      const tr = document.createElement("tr");
+      const sourceCell = p.url
+        ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.source)}</a>`
+        : esc(p.source);
+      tr.innerHTML = `<td><strong>${esc(p.offer)}</strong>${p.note ? `<br/><span style="color:var(--muted);font-size:0.8rem">${esc(p.note)}</span>` : ""}</td>
+        <td style="text-align:right;white-space:nowrap">${esc(p.price)}</td>
+        <td>${esc(p.band)}</td><td>${sourceCell}</td>`;
+      pb.appendChild(tr);
+    });
+    appendNextCta("mercado");
+  }
+
+  function boot() {
+    renderVision();
+    renderAcceso();
+    renderEdificio();
+    renderOferta();
+    renderMembresias();
+    renderMercado();
+    renderOpex();
+    renderRentabilidad();
+  }
+
+  boot();
+})();
+  </script>
+</body>
+</html>

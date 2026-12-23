@@ -1,0 +1,23 @@
+{
+  "asOf": "2026-12",
+  "disclaimer": "ARS nominales publicados. No son tarifas Salvadora ni ingresos observados. Revalidar antes de business case. Clic en la fuente para abrir el link.",
+  "items": [
+    { "offer": "Nalüa espresso", "price": "ARS 4.500", "band": "Café / healthy", "source": "F08 · Nalüa Rituals", "url": "https://naluawellness.com/rituals" },
+    { "offer": "Nalüa latte", "price": "ARS 6.500", "band": "Café / healthy", "source": "F08 · Nalüa Rituals", "url": "https://naluawellness.com/rituals" },
+    { "offer": "Nalüa matcha latte", "price": "ARS 8.500", "band": "Café / healthy", "source": "F08 · Nalüa Rituals", "url": "https://naluawellness.com/rituals" },
+    { "offer": "Nalüa bowl yogur + frutas", "price": "ARS 17.000", "band": "Café / healthy", "source": "F08 · Nalüa Rituals", "url": "https://naluawellness.com/rituals" },
+    { "offer": "Nalüa matcha + bowl", "price": "ARS 25.000", "band": "Café / healthy", "source": "F08 · Nalüa Rituals", "url": "https://naluawellness.com/rituals" },
+    { "offer": "Manawa 1 h / 4 h / día", "price": "ARS 10k / 20k / 30k", "band": "Cowork", "source": "F16 · Manawa", "url": "https://www.manawacoworking.com/" },
+    { "offer": "Manawa Flex / Full (mes)", "price": "ARS 200k / 300k", "band": "Cowork", "source": "F16 · Manawa", "url": "https://www.manawacoworking.com/" },
+    { "offer": "Las Argies @ Casa Caravan (17/12/26)", "price": "USD 40 día · ARS 60k tarjeta", "band": "Cowork", "source": "F25 · Las Argies", "url": "https://www.lasargies.com/event-details-registration/coworking-day-las-argies", "note": "Evento puntual" },
+    { "offer": "Home Hotel pile 3 h + desayuno/merienda", "price": "ARS 85k lista · 75k efectivo", "band": "Patio / spa", "source": "F11 · iProfesional", "url": "https://www.iprofesional.com/actualidad/471516-pool-day-en-palermo-cuanto-cuesta-pasar-el-dia-en-la-pileta-del-home-hotel.amp", "note": "09/12/26" },
+    { "offer": "Home Hotel pile + brunch (día)", "price": "ARS 140k lista · 125k efectivo", "band": "Patio / spa", "source": "F11 · iProfesional", "url": "https://www.iprofesional.com/actualidad/471516-pool-day-en-palermo-cuanto-cuesta-pasar-el-dia-en-la-pileta-del-home-hotel.amp" },
+    { "offer": "Home Hotel spa completo", "price": "ARS 300.000 / persona", "band": "Patio / spa", "source": "F10 · Home Hotel", "url": "https://homebuenosaires.com/es/spa_es/" },
+    { "offer": "Home Hotel Bigbox brunch + pile ×2", "price": "ARS 195.000 / dos", "band": "Patio / spa", "source": "F12 · Bigbox", "url": "https://www.bigbox.com.ar/experiencias/pool-day-en-home-hotel/" },
+    { "offer": "El Ruido ensayo 2 h", "price": "ARS 60.000–72.000", "band": "Estudio / AV", "source": "F21 · El Ruido", "url": "https://www.elruidorecords.com/book-online" },
+    { "offer": "El Ruido grabación 4 h / 8 h", "price": "ARS 220k / 400k", "band": "Estudio / AV", "source": "F21 · El Ruido", "url": "https://www.elruidorecords.com/book-online" },
+    { "offer": "El Ruido live session AV 4 h", "price": "ARS 400.000", "band": "Estudio / AV", "source": "F21 · El Ruido", "url": "https://www.elruidorecords.com/book-online" },
+    { "offer": "DIGITV streaming c/ operador", "price": "Desde ARS 35.000/h", "band": "Estudio / AV", "source": "F23 · DIGITV", "url": "https://digitalizados.com.ar/preguntas-frecuentes", "note": "CABA, no Palermo" },
+    { "offer": "Casa Caravan habitación (directorio)", "price": "Desde USD 60 / noche", "band": "Hospitalidad", "source": "F26 · VeggieHotels", "url": "https://www.veggie-hotels.com/11-1-1349-casa-caravan-plant-based-concept-house-buenos-aires-palermo-argentina.html", "note": "No cotización comparable de lujo" }
+  ]
+}
