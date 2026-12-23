@@ -425,9 +425,66 @@
     }
 
     .empty { color: var(--muted); font-size: 0.9rem; padding: 12px 0; }
+
+    body.locked > :not(#gate) { display: none !important; }
+    #gate {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--marfil);
+    }
+    body.locked #gate { display: flex; }
+    #gate .gate-card {
+      width: min(380px, 100%);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+    #gate h1 {
+      font-size: 1.6rem;
+      margin: 0 0 6px;
+      color: var(--indigo);
+    }
+    #gate p { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
+    #gate input[type=password] {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+    #gate button {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      background: var(--indigo);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #gate button:hover { background: var(--coral); }
+    #gate .err { color: var(--coral); font-size: 0.85rem; min-height: 1.2em; margin: 0 0 8px; }
   </style>
 </head>
-<body>
+<body class="locked">
+  <div id="gate" role="dialog" aria-label="Acceso">
+    <div class="gate-card">
+      <h1>Salvadora</h1>
+      <p>Propuesta privada. Ingresá la contraseña para continuar.</p>
+      <p class="err" id="gate-err"></p>
+      <form id="gate-form">
+        <input type="password" id="gate-pass" autocomplete="current-password" placeholder="Contraseña" required />
+        <button type="submit">Entrar</button>
+      </form>
+    </div>
+  </div>
+
   <header class="app">
     <div class="inner">
       <a class="brand" href="#vision">Salvadora<span>Palermo Soho</span></a>
@@ -454,6 +511,47 @@
 
   <script>
 (function () {
+  const PASS_HASH = "bdcfa0dd4ddd221ff0a08d628d79e539da76543ccf0465ea2d0e3cb3cd2afb7d";
+  const GATE_KEY = "salvadora_ok";
+
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  async function unlockIfNeeded() {
+    if (sessionStorage.getItem(GATE_KEY) === "1") {
+      document.body.classList.remove("locked");
+      return true;
+    }
+    return new Promise((resolve) => {
+      const form = document.getElementById("gate-form");
+      const input = document.getElementById("gate-pass");
+      const err = document.getElementById("gate-err");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        err.textContent = "";
+        const hash = await sha256(input.value);
+        if (hash === PASS_HASH) {
+          sessionStorage.setItem(GATE_KEY, "1");
+          document.body.classList.remove("locked");
+          resolve(true);
+        } else {
+          err.textContent = "Contraseña incorrecta.";
+          input.select();
+        }
+      });
+      input.focus();
+    });
+  }
+
+  unlockIfNeeded().then((ok) => {
+    if (ok) bootApp();
+  });
+
+  function bootApp() {
   const D = window.SALVADORA;
   if (!D) {
     document.body.innerHTML = "<p style='padding:2rem'>Falta data/bundle.js</p>";
@@ -1183,6 +1281,7 @@
   }
 
   boot();
+  } // bootApp
 })();
   </script>
 </body>
