@@ -13,22 +13,25 @@
       --card: #FFFFFF;
       --gold: #F0C602;
       --coral: #EA6044;
-      --sky: #85A5CC;
-      --indigo: #496491;
+      /* AppDirect Mini Brand Guidelines (Jan 2023): Navy / Royal / Sky */
+      --navy: #011B58;
+      --royal: #0629D3;
+      --sky: #ABE7FF;
+      --indigo: #0629D3;
       --verde: #92C46D;
       --teal: #297D7D;
-      --plum: #496491;
-      --bosque: #297D7D;
-      --violeta: #496491;
-      --violeta-soft: #85A5CC;
+      --plum: #011B58;
+      --bosque: #014929;
+      --violeta: #0629D3;
+      --violeta-soft: #ABE7FF;
       --borgona: #EA6044;
       --lima: #F0C602;
       --hormigon: #C5D4E4;
       --madera: #6B5A4E;
       --muted: #5A6B7D;
-      --line: rgba(30, 42, 58, 0.12);
-      --card-border: rgba(133, 165, 204, 0.4);
-      --night: #496491;
+      --line: rgba(1, 27, 88, 0.12);
+      --card-border: rgba(6, 41, 211, 0.18);
+      --night: #011B58;
       --radius: 4px;
       --font: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
       --sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -107,7 +110,7 @@
       background: var(--teal); color: #fff; margin-right: 4px; font-weight: 700;
     }
     .tag.privado { background: var(--indigo); color: #fff; }
-    .tag.reservado { background: var(--sky); color: var(--ink); }
+    .tag.reservado { background: var(--sky); color: var(--navy); }
     .tag.publico { background: var(--coral); color: #fff; }
 
     .stats {
@@ -185,8 +188,8 @@
       background: rgba(234,96,68,0.08);
       padding: 14px 18px; margin: 16px 0; border-radius: var(--radius);
     }
-    .callout.info { border-left-color: var(--indigo); background: rgba(73,100,145,0.08); }
-    .callout.warn { border-left-color: var(--sky); background: rgba(133,165,204,0.18); }
+    .callout.info { border-left-color: var(--royal); background: rgba(6,41,211,0.07); }
+    .callout.warn { border-left-color: var(--sky); background: rgba(171,231,255,0.35); }
     .callout.warn strong, .callout.warn { color: var(--ink); }
     .callout strong { display: block; margin-bottom: 4px; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--coral); font-weight: 700; }
     .callout.info strong { color: var(--indigo); }
@@ -372,7 +375,7 @@
       text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
       vertical-align: top;
     }
-    table.data th { background: var(--indigo); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; font-weight: 700; }
+    table.data th { background: var(--navy); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; font-weight: 700; }
     table.data tr:last-child td { border-bottom: 0; }
 
     .matrix {
@@ -388,7 +391,7 @@
     .matrix .rowhead { text-align: left; font-weight: 700; color: var(--ink); background: transparent; border: 0; }
     .matrix .s0 { background: #DDE5EE; color: #8A929E; }
     .matrix .s1 { background: rgba(146,196,109,0.35); color: var(--ink); }
-    .matrix .s2 { background: rgba(133,165,204,0.45); color: var(--ink); }
+    .matrix .s2 { background: rgba(171,231,255,0.55); color: var(--navy); }
     .matrix .s3 { background: var(--coral); color: #fff; font-weight: 700; border-color: var(--coral); }
     .matrix .cell.sel { outline: 2px solid var(--indigo); outline-offset: -1px; }
 
@@ -413,10 +416,10 @@
     }
     .coverage {
       margin-top: 0; padding: 18px 20px; border-radius: var(--radius);
-      background: var(--indigo); color: #fff; border: 1px solid var(--card-border);
+      background: var(--navy); color: #fff; border: 1px solid var(--card-border);
     }
     .coverage .big { font-family: var(--font); font-size: 2.1rem; letter-spacing: -0.02em; }
-    .coverage.ok { background: var(--indigo); }
+    .coverage.ok { background: var(--navy); }
     .coverage.low { background: var(--coral); }
 
     footer.note {
@@ -443,10 +446,10 @@
       border-radius: var(--radius);
       padding: 28px 24px;
     }
-    #gate h1 {
+      #gate h1 {
       font-size: 1.6rem;
       margin: 0 0 6px;
-      color: var(--indigo);
+      color: var(--navy);
     }
     #gate p { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
     #gate input[type=password] {
@@ -457,12 +460,12 @@
       border-radius: var(--radius);
       margin-bottom: 10px;
     }
-    #gate button {
+      #gate button {
       width: 100%;
       border: 0;
       border-radius: var(--radius);
       padding: 11px 14px;
-      background: var(--indigo);
+      background: var(--navy);
       color: #fff;
       font: inherit;
       font-weight: 600;
@@ -1053,7 +1056,7 @@
     let body = "";
     rows.forEach((row) => {
       const isPrice = row.kind === "price";
-      body += `<tr${isPrice ? ' style="background:rgba(73,100,145,0.08)"' : ""}><td><strong>${esc(row.label)}</strong></td>`;
+      body += `<tr${isPrice ? ' style="background:rgba(6,41,211,0.07)"' : ""}><td><strong>${esc(row.label)}</strong></td>`;
       m.tiers.forEach((t) => {
         const val = (t.perMonth && t.perMonth[row.id]) || "—";
         body += `<td>${isPrice ? `<strong>${esc(val)}</strong>` : esc(val)}</td>`;
